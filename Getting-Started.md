@@ -40,7 +40,7 @@ public class AiAgentDemo {
         AgentGuardSuite guard = AgentGuardSuite.ofDefaults();
 
         // Raw input with sensitive PII
-        String userQuery = "Please update email to alice.smith@corp.com and charge Visa 4532-0150-1234-5678";
+        String userQuery = "Please update email to alice.smith@corp.com and charge Visa 4532-0150-1234-5671";
 
         // Step 1: Secure outgoing prompt
         AgentGuardSuite.GuardedPrompt secured = guard.securePrompt(userQuery);
@@ -56,7 +56,7 @@ public class AiAgentDemo {
         String restoredOutput = guard.restoreResponse(llmOutput, secured.piiContext());
         System.out.println("Restored to User:");
         System.out.println(restoredOutput);
-        // Outputs: "Confirmation: 4532-0150-1234-5678 was charged, receipt sent to alice.smith@corp.com."
+        // Outputs: "Confirmation: 4532-0150-1234-5671 was charged, receipt sent to alice.smith@corp.com."
     }
 }
 ```
